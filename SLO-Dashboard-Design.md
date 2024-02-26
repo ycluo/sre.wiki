@@ -1,9 +1,21 @@
 # SLI
 
-- error rate 服務的錯誤率 5xx (server-side error)
-- latency 回應延遲
+- 用來衡量服務的使用情況的量化指標，類似對服務的健康狀態設定效能衡量。
+- SRE 會[查看 SLI](https://cloud.google.com/blog/products/management-tools/tune-up-your-sli-metrics-cre-life-lessons) 以了解其系統是否有符合一定的服務水準。如果它低於指定的該指標過低，可能就需要其他的方式來穩定系統，例如在不同的城市運行第二個 instance 並在兩者之間運行負載平衡。如果您想知道您的服務運行的穩定度，您必須能衡量成功和不成功查詢的比率作為您的 SLI。
+
+## error rate 
+
+- 服務的錯誤率 
+- 5xx (server-side error)
+
+## latency 
+
+- 回應延遲
 
 # SLO
+
+- SLO 是由以下三種元素組成：SLI、一段時間區間、目標（通常以百分比呈現）
+> - SLO 範例：在一個月之中，99.9% 的請求延遲有在 300ms 內
 
 - 範例中的 SLI 基於**延遲**度量值的第 90th 個百分位數，以及臨界值 2 秒。 
 - 錯誤預算是 1 減去 SLO 的目標值乘以時間範圍。 對於小組件上所顯示 7 天的顯示時間範圍，它會轉換為 504 分鐘的錯誤預算: `504 minutes = (1 - 95%) * 10080 minutes`
