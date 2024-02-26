@@ -5,7 +5,7 @@
 
 # SLO
 
-- 範例中的 SLI 基於延遲度量值的第 90th 個百分位數，以及臨界值 2 秒。 
+- 範例中的 SLI 基於**延遲**度量值的第 90th 個百分位數，以及臨界值 2 秒。 
 - 錯誤預算是 1 減去 SLO 的目標值乘以時間範圍。 對於小組件上所顯示 7 天的顯示時間範圍，它會轉換為 504 分鐘的錯誤預算: `504 minutes = (1 - 95%) * 10080 minutes`
 - 範例 SLO 在選取的時間範圍中違規，因為花費的錯誤預算 565 分鐘超出該限制。
 
@@ -31,6 +31,11 @@
 # Aggregator
 
 - 需要 by time window 聚合 SLI 值: `5m (*12) => 1h`, `1h (*24) => 1d` ...
-- 同時，因為需要在 dashboard 顯示 error budget spent => 所以也要統計該時間內
+- 同時，因為需要在 dashboard 顯示 error budget spent => 所以也要統計該時間內的 error 數量
+> - 5xx 數量
+> - 超過延遲閥值的數量 => 這個 by `inline`, `offline`, `UI` 的閥值會個別定義)
 
+# Reference
+
+- [IBM Instana Observability](https://www.ibm.com/docs/zh-tw/instana-observability/current?topic=instana-service-level-objectives-slo)
 
