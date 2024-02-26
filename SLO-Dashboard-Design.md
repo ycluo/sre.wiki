@@ -17,23 +17,27 @@
 # Dashbord
 
 - Grafana
-- User can select time window: `5m`, `1h`, `1d`, `1M`, `1y`
+- User can select time window (`tir`): `5m`, `1h`, `1d`, `1M`, `1y`
 - 根據 time window 顯示 current state(e.g. 93.99%) v.s. target(e.g. 95%) 以及 error budget spent(e.g. 565m) v.s. error budget(e.g. 504m)
-> 1. 所以 DB 只需要紀錄 SLO 目標值，然後 dashboard 再根據 time window 計算出來 error budget
-> 2. 這樣
+> - 所以 DB 只需要紀錄 SLO 目標值，然後 dashboard 再根據 time window 撈出 DB 紀錄的 error budget spent
 
 # DB
 
 - MariaDB => single datasource for Grafana with `MySQL` datasource
-- Tables: `sli_record`, `sli_view`, `product_slo`, `prod_component_slo`
-- 
+- Tables: 
+> - `sli_record`
+> - `sli_view`
+> - `components_slo` by time window
 
 # Aggregator
 
 - 需要 by time window 聚合 SLI 值: `5m (*12) => 1h`, `1h (*24) => 1d` ...
 - 同時，因為需要在 dashboard 顯示 error budget spent => 所以也要統計該時間內的 error 數量
-> - 5xx 數量
-> - 超過延遲閥值的數量 => 這個 by `inline`, `offline`, `UI` 的閥值會個別定義)
+> - 5xx 數量 between `5m`, `1h`, `1d`...
+> - 超過延遲閥值的數量 => 這個 by `inline`, `offline`, `GUI` 的閥值會個別定義, e.g.
+> - for `inline`, 該 resp time > 30 ms => error++, 分別看累計的數量 between `5m`, `1h`, `1d`...
+> - for `offline`, 該 resp time > 50 ms => error++, 分別看累計的數量 between `5m`, `1h`, `1d`...
+> - for `GUI`, 該 resp time > 70 ms => error++, 分別看累計的數量 between `5m`, `1h`, `1d`...
 
 # Reference
 
