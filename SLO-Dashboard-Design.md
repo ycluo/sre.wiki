@@ -70,6 +70,7 @@
 
 - 需要 by time window 聚合 SLI 值: `5m (*12) => 1h`, `1h (*24) => 1d` ...
 - 同時，因為需要在 dashboard 顯示 error budget spent => <del>所以也要統計該時間內的 error 數量</del>(不用，因為 SLI 在 DB 計算本來就有 by time window 了，所以僅需要額外紀錄 total resp count by time window 即可）
+- 僅 purge 該次聚合成功的子樣本資料
 
 ### error handling in tx
 
