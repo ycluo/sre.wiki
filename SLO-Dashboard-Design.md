@@ -41,11 +41,24 @@
 
 # DB
 
-- MariaDB => single datasource for Grafana with `MySQL` datasource
-- Tables: 
-> - `sli_record`
-> - `sli_view`
-> - `components_slo` by time window
+- MariaDB => single datasource for Grafana with `MySQL` datasource 
+
+## sli_record (raw data)
+
+- prodSuite, product, namespace, component, labels
+- cluster, sliName, sliValue, totalCnt, timeWindow, ts, 
+
+## sli_view (dashboard presentation data)
+
+- prodSuite, product, namespace, component, labels
+- sliName, timeWindow, ts
+- fabXX ...... (sli value by fab cluster)
+- totalCntByFabXX ...... (total response count by fab cluster)
+
+## slo (SLO by component/label)
+
+- prodSuite, product, namespace, component, label
+- slo
 
 # Aggregator
 
